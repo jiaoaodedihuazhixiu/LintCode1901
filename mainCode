@@ -1,0 +1,45 @@
+#include<iostream>
+#include<vector>
+using namespace std;
+
+void TestOutput(vector<int> arr)
+{
+	for (int x : arr)
+	{
+		cout << x << endl;
+	}
+}
+
+void PowVector(vector<int>& vec)
+{
+    for (int& x : vec)
+    {
+        x = x * x;
+    }
+}
+
+int main()
+{
+	vector<int> arr;
+    vector<int>& vec = arr;
+	int num;
+	char c;
+	
+	// 输入整个带括号的数组 
+	cin >> c;
+	while(cin >> num)
+	{
+		arr.push_back(num);
+		cin >> c;
+		
+		if (c == ']')
+		{
+			break;
+		}
+	}
+
+    TestOutput(arr);
+    PowVector(vec);
+    sort(arr.begin(), arr.end());
+    TestOutput(arr);
+}
